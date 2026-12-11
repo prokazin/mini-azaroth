@@ -30,3 +30,13 @@ Open http://127.0.0.1:5173/ on the same host. Auth uses port 3724, world uses 80
 
 ## Deployment constraints
 Cloudflare Workers can front HTTP/WSS traffic, but the upstream Node gateway requires a persistent host with local file access, and TrinityCore/MySQL need a persistent server. No cloud instance, credentials, registrations or paid services have been provisioned. Do not commit .env, client archives, generated game data or passwords. Public redistribution of original game assets requires authorization. Public account registration is disabled in this lab.
+
+## v0.2 — local browser launcher
+After setup and startup of the existing TSWoW realm, use these commands from the same directory where setup.mjs created local-webclient:
+```
+node run-local.mjs
+node run-local.mjs local-webclient --launch
+```
+The first command reports the four local TCP ports and browser HTTP status (nonzero exit code when unavailable). The second starts the upstream gateway and development page, without exposing either publicly. Ctrl+C stops the launched children. It does not install or start the TSWoW realm itself. An occupied port is reported rather than killing unrelated processes. The launcher has not been integration-tested with a real realm.
+
+Windows core installation: https://tswow.github.io/tswow-wiki/install/repack . Use the source-inclusive installation because the client build needs matching core source. Test with your authorized local resources only. No Cloudflare deployment or hosted game server exists yet.
